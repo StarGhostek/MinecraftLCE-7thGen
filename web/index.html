@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Minecraft LCE — wersja przeglądarkowa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="crosshair"></div>
+  <div id="debug" class="panel"></div>
+  <div id="targetName"></div>
+  <div id="hotbar"></div>
+  <div id="hint">WASD ruch &nbsp;•&nbsp; mysz rozglądanie &nbsp;•&nbsp; LMB kop &nbsp;•&nbsp; RMB postaw &nbsp;•&nbsp; 1-9 wybór &nbsp;•&nbsp; F latanie &nbsp;•&nbsp; Esc menu</div>
+</div>
+
+<!-- Touch -->
+<div id="touchUI" class="hidden">
+  <div id="joy"><div id="joyKnob"></div></div>
+  <div id="touchBtns">
+    <button data-act="jump">SKOK</button>
+    <button data-act="break">KOP</button>
+    <button data-act="place">STAW.</button>
+  </div>
+</div>
+
+<!-- Menu -->
+<div id="menu">
+  <div class="menuBox">
+    <div class="logo">MINECRAFT</div>
+    <div class="subtitle">Legacy Console Edition • port przeglądarkowy (WebGL)</div>
+    <div class="btnRow">
+      <button id="btnPlay" class="mcbtn big">▶ Graj</button>
+      <button id="btnContinue" class="mcbtn hidden">Kontynuuj świat</button>
+    </div>
+    <div class="row">
+      <label for="seedInput">Seed świata:</label>
+      <input id="seedInput" type="text" placeholder="np. 12345 albo dowolny tekst">
+      <button id="btnNew" class="mcbtn">🎲 Losowy seed</button>
+    </div>
+    <div id="paletteWrap">
+      <div class="paletteTitle">Bloki do paska (kliknij, aby przypisać do aktywnego slota):</div>
+      <div id="palette"></div>
+    </div>
+    <div class="help">
+      <b>Jak grać:</b> WASD — ruch, Spacja — skok, Shift — sprint / (w locie) w dół,
+      mysz — rozglądanie, <b>LPM</b> — niszcz blok, <b>PPM</b> — postaw blok, kółko / 1–9 — wybór bloku, <b>F</b> — tryb latania.<br>
+      Świat generuje się na bieżąco wokół Ciebie, a Twoje budowle zapisują się automatycznie w przeglądarce (localStorage).
+    </div>
+    <div class="note">
+      To jest działający port webowy napisany na nowo (WebGL), używający oryginalnego atlasu tekstur
+      <code>terrain.png</code> z tego repozytorium. Oryginalne C++ gry (DirectX 9 / Xbox 360 / PS3 SDK) nie da się
+      skompilować wprost do przeglądarki — szczegóły i roadmapę prawdziwego portu znajdziesz w <code>README-WEB.md</code>.
+    </div>
+  </div>
+</div>
+
+<div id="loading" class="hidden">Generowanie świata…</div>
+<script src="main.js"></script>
+</body>
+</html>
